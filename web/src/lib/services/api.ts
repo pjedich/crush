@@ -1,4 +1,4 @@
-import { ChatMessage, SessionInfo, CreateSessionRequest, SendMessageRequest } from '../types'
+import type { ChatMessage, SessionInfo, CreateSessionRequest, SendMessageRequest } from '../types'
 
 class ApiService {
   private baseUrl: string
