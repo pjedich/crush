@@ -25,6 +25,8 @@ type Service interface {
 	Update(ctx context.Context, message Message) error
 	Get(ctx context.Context, id string) (Message, error)
 	List(ctx context.Context, sessionID string) ([]Message, error)
+	GetBySession(ctx context.Context, sessionID string) ([]Message, error)
+	CountBySession(ctx context.Context, sessionID string) (int, error)
 	Delete(ctx context.Context, id string) error
 	DeleteSessionMessages(ctx context.Context, sessionID string) error
 }
@@ -143,6 +145,18 @@ func (s *service) List(ctx context.Context, sessionID string) ([]Message, error)
 		}
 	}
 	return messages, nil
+}
+
+func (s *service) GetBySession(ctx context.Context, sessionID string) ([]Message, error) {
+	return s.List(ctx, sessionID)
+}
+
+func (s *service) CountBySession(ctx context.Context, sessionID string) (int, error) {
+	messages, err := s.List(ctx, sessionID)
+	if err != nil {
+		return 0, err
+	}
+	return len(messages), nil
 }
 
 func (s *service) fromDBItem(item db.Message) (Message, error) {

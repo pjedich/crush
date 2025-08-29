@@ -79,3 +79,41 @@ tasks:
       - echo "Generated schema.json"
     generates:
       - schema.json
+
+  web:install:
+    desc: Install web dependencies
+    dir: web
+    cmds:
+      - npm install
+
+  web:dev:
+    desc: Start web development server
+    dir: web
+    cmds:
+      - npm run dev
+
+  web:build:
+    desc: Build web interface for production
+    dir: web
+    cmds:
+      - npm run build
+    generates:
+      - internal/webui/dist/*
+
+  web:lint:
+    desc: Lint web code
+    dir: web
+    cmds:
+      - npm run lint
+
+  web:lint:fix:
+    desc: Lint and fix web code
+    dir: web
+    cmds:
+      - npm run lint:fix
+
+  build:all:
+    desc: Build both Go application and web interface
+    deps:
+      - web:build
+      - build

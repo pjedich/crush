@@ -1,0 +1,25 @@
+{
+	"$schema": "https://charm.land/crush.json",
+	"providers": {
+		"ollama": {
+			"type": "openai",
+			"base_url": "http://localhost:11434/v1/",
+			"name": "Ollama",
+			"models": [
+				{
+					"id": "qwen2.5-coder:7b",
+					"name": "qwen2.5-coder:7b",
+					"context_window": 256000,
+					"default_max_tokens": 20000,
+					"cost_per_1m_in": 0,
+					"cost_per_1m_out": 0,
+					"cost_per_1m_in_cached": 0,
+					"cost_per_1m_out_cached": 0,
+					"supports_attachments": true,
+					"has_reasoning_efforts": false,
+					"can_reason": false
+				}
+			]
+		}
+	}
+}
